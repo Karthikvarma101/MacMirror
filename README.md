@@ -47,7 +47,10 @@ its code → **Connect**. The code is remembered.
   is moving it right now, so hover effects, tooltips and menus work. When someone else clicks,
   the real cursor jumps to their pointer for that click.
 * A Mac has one keyboard focus: everyone's typing goes to the window that is in front.
-  While one person is dragging, other people's clicks wait until they let go.
+  Each person's Shift, ⌘ and other modifier keys stay their own.
+* A Mac has one mouse button state. While one person holds the button (a drag), other people's
+  clicks wait and land the moment they let go. Two people clicking at the same instant both
+  get their click.
 * All viewers asking for the same quality share one hardware encoder, so 1 or 10 viewers cost
   the host the same. Every viewer has its own flow control. If one viewer's network stalls,
   only that viewer skips ahead to the next full picture. If it keeps stalling, it gets an
@@ -58,6 +61,9 @@ its code → **Connect**. The code is remembered.
 * **Best:** connect the two Macs with a Thunderbolt / USB-C cable. They show up in the list
   over "Thunderbolt Bridge", which is near-zero network delay.
 * **Next best:** Ethernet, or both Macs on the same 5 GHz / 6 GHz Wi-Fi close to the router.
+* Watch in **full screen** (⌃⌥⌘F or the toolbar button). macOS then shows the picture directly
+  instead of drawing it into a window. That halves the display delay: about 14 ms from the
+  other Mac's frame to your screen, instead of about 30 ms in a window, in tests on one Mac.
 * Leave "Lowest delay" on (Connect tab). It shows frames without waiting for the screen refresh.
 
 ## Security
