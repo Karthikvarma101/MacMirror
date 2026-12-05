@@ -1,0 +1,67 @@
+# MacMirror
+
+See and control one Mac from any number of other Macs on the same network, 1080p at 60 fps.
+Everyone who controls gets their own coloured pointer with their name.
+
+## Install on every Mac
+
+Needs macOS 13 or later (Apple Silicon or Intel).
+
+1. Download **MacMirror.dmg** from [Releases](../../releases/latest), open it and drag **MacMirror**
+   onto **Applications**.
+2. The first time, macOS says it can't check the app. Open **System Settings → Privacy & Security**,
+   scroll down and click **Open Anyway** (or, in Terminal: `xattr -dr com.apple.quarantine /Applications/MacMirror.app`).
+3. When asked "find devices on your local network", click **Allow**.
+
+## Share a Mac (the host)
+
+Open MacMirror → **Share this Mac** → turn the switch on. A 6-digit code appears.
+
+* **Screen Recording**: allow it the first time (System Settings → Privacy & Security → Screen &
+  System Audio Recording → MacMirror). Then quit and reopen MacMirror once.
+* **Accessibility** (only if viewers may control it): System Settings → Privacy & Security →
+  Accessibility → MacMirror on.
+* Closing the window keeps sharing; the menu-bar icon shows who is connected and stops sharing.
+* "New code" changes the code (people already connected stay connected).
+
+## View / control from another Mac
+
+Open MacMirror → **Connect to a Mac** → pick the Mac in the list (or type its address) → type
+its code → **Connect**. The code is remembered.
+
+* Toolbar: **View / Control**, quality (720p … Native, 30/60/120 fps), stats, full screen.
+* While controlling, *all* keys go to the other Mac, ⌘-shortcuts too. Shortcuts that stay on this Mac:
+  * ⌃⌥⌘C: switch View/Control
+  * ⌃⌥⌘F: full screen
+  * ⌃⌥⌘S: stats
+
+  macOS itself keeps ⌘-Tab, ⌘-Space and Mission Control.
+* The stats line shows the real delay from the other Mac's screen to yours, the frame rate,
+  the bitrate and the network type (Wi-Fi / Ethernet / Thunderbolt).
+
+## Several people at once
+
+* Each viewer's pointer moves on its own and is drawn in its colour, with its name, on the host
+  and on every other viewer's screen.
+* Clicks, drags and scrolls happen at *your* pointer. The Mac's one real cursor follows whoever
+  is moving it right now, so hover effects, tooltips and menus work. When someone else clicks,
+  the real cursor jumps to their pointer for that click.
+* A Mac has one keyboard focus: everyone's typing goes to the window that is in front.
+  While one person is dragging, other people's clicks wait until they let go.
+* All viewers asking for the same quality share one hardware encoder, so 1 or 10 viewers cost
+  the host the same. Every viewer has its own flow control. If one viewer's network stalls,
+  only that viewer skips ahead to the next full picture. If it keeps stalling, it gets an
+  encoder of its own that lowers its bitrate.
+
+## For the lowest delay
+
+* **Best:** connect the two Macs with a Thunderbolt / USB-C cable. They show up in the list
+  over "Thunderbolt Bridge", which is near-zero network delay.
+* **Next best:** Ethernet, or both Macs on the same 5 GHz / 6 GHz Wi-Fi close to the router.
+* Leave "Lowest delay" on (Connect tab). It shows frames without waiting for the screen refresh.
+
+## Security
+
+The connection is encrypted (TLS 1.2, ECDHE-PSK, ChaCha20-Poly1305). The key comes from the
+6-digit code, so only Macs that know the code can connect. Someone recording the network can't
+test codes offline. After 10 wrong codes in a minute, the host refuses new connections for a minute.
