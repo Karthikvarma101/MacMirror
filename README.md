@@ -38,13 +38,19 @@ On any Mac, anywhere: **Connect to a Mac** → type the **MacMirror ID** in the 
 type the code → **Connect**. Macs you reached this way are listed under "Recent, over the internet".
 
 * It works behind any home router, mobile hotspot or office network, with nothing to set up.
-  The two Macs meet through the MacMirror relay (a small Cloudflare service). The relay only
+  The two Macs first meet through the MacMirror relay (a small Cloudflare service). The relay only
   passes the connection along: it is encrypted end to end with the code, so the relay can't see
   the screen, the typing or the code.
-* Delay is higher than on the same network: the picture and the input travel through the relay.
-  Between two Macs in India expect about 60–70 ms. Wi-Fi adds spikes, so a host on an Ethernet
-  cable is smoother. Lower the quality (toolbar) if the other Mac's internet is slow; it also
-  adapts by itself.
+* Then they try to **connect directly** (UDP "hole punching" through both routers). That usually
+  works on home networks. The stats line then shows **Internet (direct)**, and the delay is
+  just the distance between the two Macs. If one of the networks doesn't allow it (some mobile and
+  office networks), the Macs stay on the relay ("Internet (relay)"), which adds roughly
+  50 ms each way between two Macs in India. If a direct link drops, the stream falls back to the
+  relay by itself and tries direct again.
+* The direct link has its own encryption (a fresh key for every connection, swapped over the
+  encrypted relay link) and its own recovery for lost packets, so clicks and keys always arrive, in order.
+* Wi-Fi adds delay spikes, so a host on an Ethernet cable is smoother. Lower the quality
+  (toolbar) if the other Mac's internet is slow; it also adapts by itself.
 * Turn **Reachable from anywhere** off to allow only Macs on the same network.
 
 * Toolbar: **View / Control**, quality (720p … Native, 30/60/120 fps), stats, full screen.
