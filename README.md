@@ -1,7 +1,7 @@
 # MacMirror
 
-See and control one Mac from any number of other Macs on the same network, 1080p at 60 fps.
-Everyone who controls gets their own coloured pointer with their name.
+See and control one Mac from any number of other Macs, 1080p at 60 fps: on the same network
+or from anywhere in the world. Everyone who controls gets their own coloured pointer with their name.
 
 ## Install on every Mac
 
@@ -28,6 +28,24 @@ Open MacMirror → **Share this Mac** → turn the switch on. A 6-digit code app
 
 Open MacMirror → **Connect to a Mac** → pick the Mac in the list (or type its address) → type
 its code → **Connect**. The code is remembered.
+
+## From anywhere (over the internet)
+
+On the host, **Reachable from anywhere** is on by default. The Share tab shows its
+**MacMirror ID** (9 digits, it never changes) and a green "online" dot.
+
+On any Mac, anywhere: **Connect to a Mac** → type the **MacMirror ID** in the address field →
+type the code → **Connect**. Macs you reached this way are listed under "Recent, over the internet".
+
+* It works behind any home router, mobile hotspot or office network, with nothing to set up.
+  The two Macs meet through the MacMirror relay (a small Cloudflare service). The relay only
+  passes the connection along: it is encrypted end to end with the code, so the relay can't see
+  the screen, the typing or the code.
+* Delay is higher than on the same network: the picture and the input travel through the relay.
+  Between two Macs in India expect about 60–70 ms. Wi-Fi adds spikes, so a host on an Ethernet
+  cable is smoother. Lower the quality (toolbar) if the other Mac's internet is slow; it also
+  adapts by itself.
+* Turn **Reachable from anywhere** off to allow only Macs on the same network.
 
 * Toolbar: **View / Control**, quality (720p … Native, 30/60/120 fps), stats, full screen.
 * While controlling, *all* keys go to the other Mac, ⌘-shortcuts too. Shortcuts that stay on this Mac:
@@ -68,6 +86,13 @@ its code → **Connect**. The code is remembered.
 
 ## Security
 
+* From anywhere, a viewer needs the MacMirror ID and the 6-digit code. After 10 wrong codes in a
+  minute the host refuses new connections for 1 minute, then 2, 4, 8 … up to 60 minutes if it
+  keeps happening. The relay also slows down repeated attempts. Use **New code** if a code was shared
+  too widely.
+* Only the Mac that first used a MacMirror ID can be reached under it: the relay knows it by a
+  secret kept on that Mac.
+
 The connection is encrypted (TLS 1.2, ECDHE-PSK, ChaCha20-Poly1305). The key comes from the
 6-digit code, so only Macs that know the code can connect. Someone recording the network can't
-test codes offline. After 10 wrong codes in a minute, the host refuses new connections for a minute.
+test codes offline.
